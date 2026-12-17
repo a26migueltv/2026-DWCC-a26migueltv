@@ -13,6 +13,7 @@ formulario.addEventListener('submit', (evento) => {
       if (!response.ok) {
         throw new Error(`Erro ${response.status}`);
       }
+
       return response.json();
     })
     .then((posts) => {
@@ -23,20 +24,28 @@ formulario.addEventListener('submit', (evento) => {
       mensaxe.textContent = 'Erro: ' + error.message;
     });
 });
-
 function crearTaboa(posts) {
-  let html = '<table border="1">';
-  html += '<tr><th>userId</th><th>id</th><th>title</th><th>body</th></tr>';
+  const taboa = document.createElement('table');
+
+  const filaTitulos = document.createElement('tr');
+
+  ['userId', 'id', 'title', 'body'].forEach((texto) => {
+    const th = document.createElement('th');
+    th.textContent = texto;
+    filaTitulos.append(th);
+  });
+  taboa.append(filaTitulos);
 
   posts.forEach((post) => {
-    html += `<tr>
-      <td>${post.userId}</td>
-      <td>${post.id}</td>
-      <td>${post.title}</td>
-      <td>${post.body}</td>
-    </tr>`;
-  });
+    const fila = document.createElement('tr');
 
-  html += '</table>';
-  resultado.innerHTML = html;
+    [post.userId, post.id, post.title, post.body].forEach((valor) => {
+      const td = document.createElement('td');
+      td.textContent = valor;
+      fila.append(td);
+    });
+    taboa.append(fila);
+  });
+  resultado.textContent = '';
+  resultado.append(taboa);
 }
